@@ -6,36 +6,164 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#1f1f1f;color:#e6e6e6;font:14px/1.5 -apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
 .wrap{padding:20px 28px;max-width:1280px}
 .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 h1{font-size:18px;margin:0 14px 0 0;font-weight:600}
-.chip{padding:5px 12px;border:1px solid #4a4a4a;border-radius:16px;color:#c8c8c8;font-size:13px;cursor:pointer}
+.chip{padding:5px 12px;border:1px solid #4a4a4a;border-radius:16px;color:#c8c8c8;font-size:13px;cursor:pointer;background:none}
 .chip.on{background:#3d3e78;border-color:#7f85f5;color:#fff}
-.btn{margin-left:auto;background:#5b5fc7;color:#fff;padding:6px 14px;border-radius:4px;font-size:13px;font-weight:600}
-.btn2{border:1px solid #4a4a4a;color:#c8c8c8;padding:6px 12px;border-radius:4px;font-size:13px}
+.sp{margin-left:auto}
+.btn{background:#5b5fc7;color:#fff;padding:6px 14px;border-radius:4px;font-size:13px;font-weight:600;border:0;cursor:pointer}
+.btn:hover{background:#6a6ed6}
+.btn2{border:1px solid #4a4a4a;color:#c8c8c8;padding:6px 12px;border-radius:4px;font-size:13px;background:none;cursor:pointer}
+.btn2:hover{background:#2f2f2f}
 table{width:100%;border-collapse:collapse;background:#292929;border-radius:8px;overflow:hidden}
 th{font-size:12px;color:#adadad;text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid #3d3d3d;background:#2f2f2f}
 td{padding:11px 12px;border-bottom:1px solid #353535;vertical-align:top}
-tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
 tbody tr:hover{background:#303030}
+tbody tr.sel{background:#33345a}
 .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;white-space:nowrap}
-.go{background:#1d3b5c;color:#8ec5ff}.done{background:#1f4a2c;color:#8fdba2}
+.go{background:#1d3b5c;color:#8ec5ff}.done{background:#1f4a2c;color:#8fdba2}.hold{background:#4a4320;color:#e6d37a}
 .late{background:#5c2323;color:#ffa3a3}.turn{background:#3a3a3a;color:#ddd}
 .agt{background:#3d3e78;color:#c9cbff}
-.foot{color:#9a9a9a;font-size:12px;margin-top:12px}
-.demo{float:right;color:#d9b36c}
+.empty{padding:28px;text-align:center;color:#9a9a9a}
+.foot{color:#9a9a9a;font-size:12px;margin-top:12px;display:flex;gap:12px;flex-wrap:wrap}
+.foot .demo{margin-left:auto;color:#d9b36c}
+.side{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;background:#262626;border-left:1px solid #3d3d3d;padding:20px;overflow:auto;transform:translateX(100%);transition:transform .15s}
+.side.open{transform:none}
+.side h2{font-size:17px;margin:0 28px 4px 0}
+.side .x{position:absolute;top:14px;right:14px;background:none;border:0;font-size:20px;cursor:pointer;color:#bbb}
+.side .sub{color:#9a9a9a;font-size:12px;margin-bottom:14px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.f label{font-size:12px;color:#adadad;display:block}
+.f input,.f select,dialog input,dialog select,textarea{width:100%;background:#1f1f1f;border:1px solid #4a4a4a;border-radius:4px;padding:6px 8px;margin-top:3px}
+h3{font-size:13px;color:#adadad;margin:18px 0 8px;font-weight:600}
+.log{list-style:none;margin:0;padding:0}
+.log li{padding:8px 0;border-bottom:1px solid #353535}
+.log .d{color:#9a9a9a;font-size:12px;margin-right:6px}
+.hist li{font-size:12px;color:#b5b5b5}
+.add{display:flex;gap:8px;margin-top:8px}
+.add input{flex:1;background:#1f1f1f;border:1px solid #4a4a4a;border-radius:4px;padding:6px 8px}
+dialog{background:#292929;color:#e6e6e6;border:1px solid #4a4a4a;border-radius:8px;padding:20px;width:420px;max-width:92vw}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h2{font-size:16px;margin:0 0 12px}
+dialog label{display:block;font-size:12px;color:#adadad;margin-bottom:10px}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.del{color:#ffa3a3;border-color:#5c2323}
 </style>
 <script src="https://res.cdn.office.net/teams-js/2.19.0/js/MicrosoftTeams.min.js"></script>
-<script>if(window.parent!==window&&window.microsoftTeams){microsoftTeams.app.initialize().catch(function(){});}</script></head><body><div class="wrap">
-<div class="top"><h1>업무 장부</h1>
-<span class="chip on">내 업무</span><span class="chip">팀 전체</span><span class="chip">지연 3</span><span class="chip">내 차례 2</span>
-<span class="btn">+ 새 업무</span><span class="btn2">엑셀로 내려받기</span></div>
-<table><thead><tr><th style="width:17%">업무</th><th>고객사</th><th>담당</th><th>기한</th><th>상태</th><th>차례</th><th style="width:36%">최근 진행</th></tr></thead><tbody>
-<tr><td><b>견적 회신</b></td><td>고객 A</td><td>팀원 1</td><td>2/12</td><td><span class="tag go">진행</span></td><td><span class="tag turn">고객</span></td><td>2/9 견적 발송, 고객 회신 대기 <span class="tag agt">에이전트가 정리</span></td></tr>
-<tr><td><b>샘플 발송</b></td><td>고객 B</td><td>팀원 2</td><td>2/8</td><td><span class="tag go">진행</span> <span class="tag late">2일 지연</span></td><td><span class="tag turn">팀원 2</span></td><td>2/10 출고 완료, 2/16 도착 예정 <span class="tag agt">에이전트가 정리</span></td></tr>
-<tr><td><b>단가 협의</b></td><td>고객 C</td><td>팀원 3</td><td>2/19</td><td><span class="tag go">진행</span></td><td><span class="tag turn">실장</span></td><td>2/5 인상안 전달, 실장 검토 중</td></tr>
-<tr><td><b>선적 서류 보완</b></td><td>고객 D</td><td>팀원 1</td><td>2/11</td><td><span class="tag go">진행</span></td><td><span class="tag turn">팀원 1</span></td><td>2/8 원산지 증명서 요청함</td></tr>
-<tr><td><b>클레임 회신</b></td><td>고객 B</td><td>팀원 2</td><td>2/3</td><td><span class="tag done">완료</span></td><td>-</td><td>2/3 회신 완료</td></tr>
-</tbody></table>
-<p class="foot">업무를 누르면 진행 기록 전체와 누가 언제 바꿨는지가 열립니다.<span class="demo">예시 화면입니다. 업무와 숫자는 모두 가짜입니다.</span></p>
-</div></body></html>
+<script>if(window.parent!==window&&window.microsoftTeams){microsoftTeams.app.initialize().catch(function(){});}</script>
+</head><body>
+<div class="wrap">
+  <div class="top"><h1>업무 장부</h1>
+    <span id="chips"></span>
+    <button class="btn sp" id="newBtn">+ 새 업무</button>
+    <button class="btn2" id="csvBtn">엑셀로 내려받기</button>
+  </div>
+  <table><thead><tr><th style="width:17%">업무</th><th>고객사</th><th>담당</th><th>기한</th><th>상태</th><th>차례</th><th style="width:36%">최근 진행</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="foot"><span>업무를 누르면 진행 기록과 변경 이력이 열립니다.</span>
+    <button class="btn2" id="resetBtn">예시 데이터로 되돌리기</button>
+    <span class="demo">예시 화면입니다. 업무와 숫자는 모두 가짜이고, 적은 내용은 이 브라우저에만 저장됩니다.</span></div>
+</div>
+
+<aside class="side" id="side"></aside>
+
+<dialog id="dlg"><form method="dialog" id="newForm">
+  <h2>새 업무</h2>
+  <label>업무 이름<input name="title" required maxlength="40"></label>
+  <label>고객사<input name="client" maxlength="20"></label>
+  <label>담당<select name="owner"></select></label>
+  <label>기한<input name="due" type="date" required></label>
+  <div class="row"><button class="btn2" type="button" id="cancelBtn">취소</button><button class="btn" value="ok">만들기</button></div>
+</form></dialog>
+
+<script>
+var KEY='ledger-demo-v1', ME='팀원 1';
+var PEOPLE=['팀원 1','팀원 2','팀원 3','실장'], TURNS=PEOPLE.concat(['고객','-']);
+var ST={go:'진행',hold:'보류',done:'완료'};
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function day(n){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return iso(d);}
+function md(s){var p=s.split('-');return (+p[1])+'/'+(+p[2]);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function seed(){return [
+ {id:1,title:'견적 회신',client:'고객 A',owner:'팀원 1',due:day(3),status:'go',turn:'고객',log:[{d:day(-1),t:'견적 발송, 고객 회신 대기',agent:true}],hist:[]},
+ {id:2,title:'샘플 발송',client:'고객 B',owner:'팀원 2',due:day(-2),status:'go',turn:'팀원 2',log:[{d:day(0),t:'출고 완료, 6일 뒤 도착 예정',agent:true}],hist:[]},
+ {id:3,title:'단가 협의',client:'고객 C',owner:'팀원 3',due:day(9),status:'go',turn:'실장',log:[{d:day(-5),t:'인상안 전달, 실장 검토 중'}],hist:[]},
+ {id:4,title:'선적 서류 보완',client:'고객 D',owner:'팀원 1',due:day(1),status:'go',turn:'팀원 1',log:[{d:day(-2),t:'원산지 증명서 요청함'}],hist:[]},
+ {id:5,title:'클레임 회신',client:'고객 B',owner:'팀원 2',due:day(-7),status:'done',turn:'-',log:[{d:day(-7),t:'회신 완료'}],hist:[]}];}
+var data, filter='all', sel=null;
+function load(){try{data=JSON.parse(localStorage.getItem(KEY));}catch(e){} if(!Array.isArray(data)){data=seed();}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+function lateDays(t){if(t.status==='done')return 0;var n=Math.round((new Date(day(0))-new Date(t.due))/864e5);return n>0?n:0;}
+var FILTERS=[['all','팀 전체',function(){return true;}],['mine','내 업무',function(t){return t.owner===ME;}],
+ ['late','지연',function(t){return lateDays(t)>0;}],['turn','내 차례',function(t){return t.turn===ME&&t.status!=='done';}],
+ ['done','완료',function(t){return t.status==='done';}]];
+function render(){
+  document.getElementById('chips').innerHTML=FILTERS.map(function(f){
+    var n=data.filter(f[2]).length;
+    return '<button class="chip'+(filter===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+' '+n+'</button>';}).join(' ');
+  var fn=FILTERS.filter(function(f){return f[0]===filter;})[0][2];
+  var list=data.filter(fn).sort(function(a,b){return (a.status==='done')-(b.status==='done')||a.due.localeCompare(b.due);});
+  document.getElementById('rows').innerHTML=list.length?list.map(function(t){
+    var l=t.log[t.log.length-1], late=lateDays(t);
+    return '<tr data-id="'+t.id+'"'+(sel===t.id?' class="sel"':'')+'><td><b>'+esc(t.title)+'</b></td><td>'+esc(t.client||'-')+'</td><td>'+esc(t.owner)+'</td><td>'+md(t.due)+'</td>'+
+     '<td><span class="tag '+t.status+'">'+ST[t.status]+'</span>'+(late?' <span class="tag late">'+late+'일 지연</span>':'')+'</td>'+
+     '<td>'+(t.turn==='-'?'-':'<span class="tag turn">'+esc(t.turn)+'</span>')+'</td>'+
+     '<td>'+(l?md(l.d)+' '+esc(l.t)+(l.agent?' <span class="tag agt">에이전트가 정리</span>':''):'-')+'</td></tr>';}).join('')
+   :'<tr><td colspan="7" class="empty">해당하는 업무가 없습니다.</td></tr>';
+  renderSide();
+}
+function opt(list,v){return list.map(function(x){return '<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>';}).join('');}
+function renderSide(){
+  var s=document.getElementById('side'), t=data.filter(function(x){return x.id===sel;})[0];
+  if(!t){s.classList.remove('open');return;}
+  s.classList.add('open');
+  s.innerHTML='<button class="x" id="closeBtn" aria-label="닫기">×</button><h2>'+esc(t.title)+'</h2><div class="sub">'+esc(t.client||'고객사 없음')+'</div>'+
+   '<div class="f"><label>담당<select data-k="owner">'+opt(PEOPLE,t.owner)+'</select></label>'+
+   '<label>기한<input type="date" data-k="due" value="'+t.due+'"></label>'+
+   '<label>상태<select data-k="status">'+Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(k===t.status?' selected':'')+'>'+ST[k]+'</option>';}).join('')+'</select></label>'+
+   '<label>차례<select data-k="turn">'+opt(TURNS,t.turn)+'</select></label></div>'+
+   '<h3>진행 기록</h3><ul class="log">'+t.log.slice().reverse().map(function(l){return '<li><span class="d">'+md(l.d)+'</span>'+esc(l.t)+(l.agent?' <span class="tag agt">에이전트가 정리</span>':'')+'</li>';}).join('')+'</ul>'+
+   '<form class="add" id="logForm"><input name="t" placeholder="진행 내용을 적으세요" required maxlength="80"><button class="btn">적기</button></form>'+
+   '<h3>변경 이력</h3><ul class="log hist">'+(t.hist.length?t.hist.slice().reverse().map(function(h){return '<li><span class="d">'+md(h.d)+'</span>'+esc(h.t)+'</li>';}).join(''):'<li>아직 바뀐 것이 없습니다.</li>')+'</ul>'+
+   '<div class="row" style="margin-top:18px"><button class="btn2 del" id="delBtn">이 업무 지우기</button></div>';
+}
+var LABEL={owner:'담당',due:'기한',status:'상태',turn:'차례'};
+function show(k,v){return k==='status'?ST[v]:k==='due'?md(v):v;}
+document.addEventListener('click',function(e){
+  var c=e.target.closest('.chip'); if(c){filter=c.dataset.f;render();return;}
+  var r=e.target.closest('tbody tr[data-id]'); if(r){sel=+r.dataset.id;render();return;}
+  if(e.target.id==='closeBtn'){sel=null;render();}
+  if(e.target.id==='delBtn'){data=data.filter(function(x){return x.id!==sel;});sel=null;save();render();}
+  if(e.target.id==='newBtn'){var f=document.getElementById('newForm');f.reset();f.owner.innerHTML=opt(PEOPLE,ME);f.due.value=day(7);document.getElementById('dlg').showModal();}
+  if(e.target.id==='cancelBtn'){document.getElementById('dlg').close();}
+  if(e.target.id==='resetBtn'){data=seed();sel=null;filter='all';save();render();}
+  if(e.target.id==='csvBtn'){exportCsv();}
+});
+document.addEventListener('change',function(e){
+  var k=e.target.dataset.k; if(!k)return;
+  var t=data.filter(function(x){return x.id===sel;})[0]; if(!t||!e.target.value)return;
+  var old=t[k]; t[k]=e.target.value; if(old===t[k])return;
+  if(k==='status'&&t.status==='done'){t.turn='-';}
+  t.hist.push({d:day(0),t:ME+'이(가) '+LABEL[k]+'을(를) '+show(k,old)+' → '+show(k,t[k])+'(으)로 바꿈'});
+  save();render();
+});
+document.addEventListener('submit',function(e){
+  if(e.target.id==='logForm'){e.preventDefault();
+    var t=data.filter(function(x){return x.id===sel;})[0], v=e.target.t.value.trim(); if(!t||!v)return;
+    t.log.push({d:day(0),t:v});save();render();}
+  if(e.target.id==='newForm'){
+    var f=e.target, id=data.reduce(function(m,x){return Math.max(m,x.id);},0)+1;
+    data.push({id:id,title:f.title.value.trim(),client:f.client.value.trim(),owner:f.owner.value,due:f.due.value,status:'go',turn:f.owner.value,log:[],hist:[{d:day(0),t:ME+'이(가) 업무를 만듦'}]});
+    sel=id;filter='all';save();render();}
+});
+function exportCsv(){
+  var rows=[['업무','고객사','담당','기한','상태','차례','최근 진행']].concat(data.map(function(t){var l=t.log[t.log.length-1];
+    return [t.title,t.client,t.owner,t.due,ST[t.status],t.turn,l?l.d+' '+l.t:''];}));
+  var csv='﻿'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='업무장부.csv';a.click();
+}
+load();render();
+</script>
+</body></html>
