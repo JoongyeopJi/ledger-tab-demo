@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>업무 장부 탭 설정</title>
+<script src="https://res.cdn.office.net/teams-js/2.19.0/js/MicrosoftTeams.min.js"></script>
+<style>body{font:14px/1.6 -apple-system,"Segoe UI",sans-serif;padding:20px;color:#888}</style></head>
+<body><p>이 채널에 "업무 장부" 탭을 더합니다. 저장을 누르세요.</p>
+<script>
+var base="https://joongyeopji.github.io/ledger-tab-demo/";
+microsoftTeams.app.initialize().then(function(){
+  microsoftTeams.pages.config.registerOnSaveHandler(function(e){
+    microsoftTeams.pages.config.setConfig({entityId:"ledger",contentUrl:base,websiteUrl:base,suggestedDisplayName:"업무 장부"}).then(function(){e.notifySuccess();});
+  });
+  microsoftTeams.pages.config.setValidityState(true);
+});
+</script></body></html>
