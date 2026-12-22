@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>업무 장부 (예시)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1f1f1f;color:#e6e6e6;font:14px/1.5 -apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.wrap{padding:20px 28px;max-width:1280px}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:18px;margin:0 14px 0 0;font-weight:600}
+.chip{padding:5px 12px;border:1px solid #4a4a4a;border-radius:16px;color:#c8c8c8;font-size:13px;cursor:pointer}
+.chip.on{background:#3d3e78;border-color:#7f85f5;color:#fff}
+.btn{margin-left:auto;background:#5b5fc7;color:#fff;padding:6px 14px;border-radius:4px;font-size:13px;font-weight:600}
+.btn2{border:1px solid #4a4a4a;color:#c8c8c8;padding:6px 12px;border-radius:4px;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#292929;border-radius:8px;overflow:hidden}
+th{font-size:12px;color:#adadad;text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid #3d3d3d;background:#2f2f2f}
+td{padding:11px 12px;border-bottom:1px solid #353535;vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#303030}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;white-space:nowrap}
+.go{background:#1d3b5c;color:#8ec5ff}.done{background:#1f4a2c;color:#8fdba2}
+.late{background:#5c2323;color:#ffa3a3}.turn{background:#3a3a3a;color:#ddd}
+.agt{background:#3d3e78;color:#c9cbff}
+.foot{color:#9a9a9a;font-size:12px;margin-top:12px}
+.demo{float:right;color:#d9b36c}
+</style></head><body><div class="wrap">
+<div class="top"><h1>업무 장부</h1>
+<span class="chip on">내 업무</span><span class="chip">팀 전체</span><span class="chip">지연 3</span><span class="chip">내 차례 2</span>
+<span class="btn">+ 새 업무</span><span class="btn2">엑셀로 내려받기</span></div>
+<table><thead><tr><th style="width:17%">업무</th><th>고객사</th><th>담당</th><th>기한</th><th>상태</th><th>차례</th><th style="width:36%">최근 진행</th></tr></thead><tbody>
+<tr><td><b>견적 회신</b></td><td>고객 A</td><td>팀원 1</td><td>2/12</td><td><span class="tag go">진행</span></td><td><span class="tag turn">고객</span></td><td>2/9 견적 발송, 고객 회신 대기 <span class="tag agt">에이전트가 정리</span></td></tr>
+<tr><td><b>샘플 발송</b></td><td>고객 B</td><td>팀원 2</td><td>2/8</td><td><span class="tag go">진행</span> <span class="tag late">2일 지연</span></td><td><span class="tag turn">팀원 2</span></td><td>2/10 출고 완료, 2/16 도착 예정 <span class="tag agt">에이전트가 정리</span></td></tr>
+<tr><td><b>단가 협의</b></td><td>고객 C</td><td>팀원 3</td><td>2/19</td><td><span class="tag go">진행</span></td><td><span class="tag turn">실장</span></td><td>2/5 인상안 전달, 실장 검토 중</td></tr>
+<tr><td><b>선적 서류 보완</b></td><td>고객 D</td><td>팀원 1</td><td>2/11</td><td><span class="tag go">진행</span></td><td><span class="tag turn">팀원 1</span></td><td>2/8 원산지 증명서 요청함</td></tr>
+<tr><td><b>클레임 회신</b></td><td>고객 B</td><td>팀원 2</td><td>2/3</td><td><span class="tag done">완료</span></td><td>-</td><td>2/3 회신 완료</td></tr>
+</tbody></table>
+<p class="foot">업무를 누르면 진행 기록 전체와 누가 언제 바꿨는지가 열립니다.<span class="demo">예시 화면입니다. 업무와 숫자는 모두 가짜입니다.</span></p>
+</div></body></html>
