@@ -54,11 +54,12 @@ dialog label{display:block;font-size:12px;color:#adadad;margin-bottom:10px}
 .del{color:#ffa3a3;border-color:#5c2323}
 </style>
 <script src="https://res.cdn.office.net/teams-js/2.19.0/js/MicrosoftTeams.min.js"></script>
-<script>if(window.parent!==window&&window.microsoftTeams){microsoftTeams.app.initialize().catch(function(){});}</script>
+<script>var teamsReady=(window.parent!==window&&window.microsoftTeams)?microsoftTeams.app.initialize().then(function(){return microsoftTeams.app.getContext();}).catch(function(){return null;}):Promise.resolve(null);</script>
 </head><body>
 <div class="wrap">
   <div class="top"><h1>업무 장부</h1>
     <span id="chips"></span>
+    <span id="who" style="font-size:12px;color:#adadad"></span>
     <button class="btn sp" id="newBtn">+ 새 업무</button>
     <button class="btn2" id="csvBtn">엑셀로 내려받기</button>
   </div>
@@ -176,6 +177,14 @@ function exportCsv(){
   var csv='﻿'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='업무장부.csv';a.click();
 }
+// Teams에 로그인한 사람을 알아보고 화면을 그 사람 기준으로 맞춘다(시연용: 화면 구분일 뿐 검증된 로그인은 아니다).
+var UID=null, UNAME='', firstView=true;
+function showWho(role){var n=document.getElementById('who');n.textContent=(UNAME?UNAME+' 님 · ':'')+ME+(role?' ('+role+')':'');
+  if(firstView){firstView=false;filter=role==='관리자'?'all':'mine';} render();}
+function whoami(){if(!UID||!API)return;fetch(API+'/api/me',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({uid:UID,name:UNAME})})
+ .then(function(r){return r.json();}).then(function(j){if(j.persona&&PEOPLE.indexOf(j.persona)>=0){var ch=j.persona!==ME;ME=j.persona;if(j.name)UNAME=j.name;if(ch)firstView=true;showWho(j.role);}}).catch(function(){});}
+teamsReady.then(function(c){var u=c&&c.user;if(!u||!u.id)return;UID=u.id;UNAME=u.displayName||String(u.userPrincipalName||u.loginHint||'').split('@')[0];
+  showWho('팀원');whoami();if(API)setInterval(whoami,10000);});
 load();render();pull();if(API)setInterval(pull,2500);
 </script>
 </body></html>
