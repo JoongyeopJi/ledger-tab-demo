@@ -95,7 +95,17 @@ function seed(){return [
  {id:5,title:'클레임 회신',client:'고객 B',owner:'팀원 2',due:day(-7),status:'done',turn:'-',log:[{d:day(-7),t:'회신 완료'}],hist:[]}];}
 var data, filter='all', sel=null;
 function load(){try{data=JSON.parse(localStorage.getItem(KEY));}catch(e){} if(!Array.isArray(data)){data=seed();}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){} push();}
+// 장부 서버(시연용)가 주소 끝의 #api= 로 주어지면 서버의 장부를 함께 쓴다. 없거나 닿지 않으면 이 브라우저에만 저장한다.
+var API=(/[#&]api=([^&]+)/.exec(location.hash)||[])[1]; API=API?decodeURIComponent(API).replace(/\/$/,''):null;
+var ver=0, online=false;
+function busy(){var a=document.activeElement;return document.getElementById('dlg').open||(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName));}
+function mark(on){online=on;var n=document.querySelector('.demo');if(n)n.textContent=on?'예시 화면입니다. 업무와 숫자는 모두 가짜이고, 장부는 에이전트와 함께 씁니다.':'예시 화면입니다. 업무와 숫자는 모두 가짜이고, 적은 내용은 이 브라우저에만 저장됩니다.';}
+function pull(){if(!API)return;fetch(API+'/api/ledger',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  mark(true); if(j.version!==ver&&Array.isArray(j.data)&&!busy()){ver=j.version;data=j.data;try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){} render();}
+ }).catch(function(){mark(false);});}
+function push(body){if(!API)return;fetch(API+'/api/ledger',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(body||{data:data})})
+ .then(function(r){return r.json();}).then(function(j){if(j.version){ver=body?0:j.version;if(body)pull();}}).catch(function(){mark(false);});}
 function lateDays(t){if(t.status==='done')return 0;var n=Math.round((new Date(day(0))-new Date(t.due))/864e5);return n>0?n:0;}
 var FILTERS=[['all','팀 전체',function(){return true;}],['mine','내 업무',function(t){return t.owner===ME;}],
  ['late','지연',function(t){return lateDays(t)>0;}],['turn','내 차례',function(t){return t.turn===ME&&t.status!=='done';}],
@@ -140,7 +150,7 @@ document.addEventListener('click',function(e){
   if(e.target.id==='delBtn'){data=data.filter(function(x){return x.id!==sel;});sel=null;save();render();}
   if(e.target.id==='newBtn'){var f=document.getElementById('newForm');f.reset();f.owner.innerHTML=opt(PEOPLE,ME);f.due.value=day(7);document.getElementById('dlg').showModal();}
   if(e.target.id==='cancelBtn'){document.getElementById('dlg').close();}
-  if(e.target.id==='resetBtn'){data=seed();sel=null;filter='all';save();render();}
+  if(e.target.id==='resetBtn'){data=seed();sel=null;filter='all';try{localStorage.setItem(KEY,JSON.stringify(data));}catch(x){} push({reset:true});render();}
   if(e.target.id==='csvBtn'){exportCsv();}
 });
 document.addEventListener('change',function(e){
@@ -166,6 +176,6 @@ function exportCsv(){
   var csv='﻿'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='업무장부.csv';a.click();
 }
-load();render();
+load();render();pull();if(API)setInterval(pull,2500);
 </script>
 </body></html>

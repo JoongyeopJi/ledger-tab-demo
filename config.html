@@ -3,11 +3,13 @@
 <script src="https://res.cdn.office.net/teams-js/2.19.0/js/MicrosoftTeams.min.js"></script>
 <style>body{font:14px/1.6 -apple-system,"Segoe UI",sans-serif;padding:20px;color:#888}</style></head>
 <body><p>이 채널에 "업무 장부" 탭을 더합니다. 저장을 누르세요.</p>
+<p><label>장부 서버 주소 (비워 두면 이 브라우저에만 저장)<br><input id="api" type="url" style="width:100%;padding:6px;font:inherit" placeholder="https://"></label></p>
 <script>
-var base="https://joongyeopji.github.io/ledger-tab-demo/";
+var root="https://joongyeopji.github.io/ledger-tab-demo/";
+function url(){var v=document.getElementById("api").value.trim();return root+(/^https:\/\//.test(v)?"#api="+encodeURIComponent(v):location.hash);}
 microsoftTeams.app.initialize().then(function(){
   microsoftTeams.pages.config.registerOnSaveHandler(function(e){
-    microsoftTeams.pages.config.setConfig({entityId:"ledger",contentUrl:base,websiteUrl:base,suggestedDisplayName:"업무 장부"}).then(function(){e.notifySuccess();});
+    microsoftTeams.pages.config.setConfig({entityId:"ledger",contentUrl:url(),websiteUrl:url(),suggestedDisplayName:"업무 장부"}).then(function(){e.notifySuccess();});
   });
   microsoftTeams.pages.config.setValidityState(true);
 });
